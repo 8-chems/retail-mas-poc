@@ -1,0 +1,17 @@
+{
+ "E1": [
+  "picking"
+ ],
+ "E2": [
+  "picking",
+  "labelling"
+ ],
+ "E3": [
+  "labelling",
+  "loading"
+ ],
+ "E4": [
+  "picking",
+  "loading"
+ ]
+}

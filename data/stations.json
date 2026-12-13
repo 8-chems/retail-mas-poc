@@ -1,0 +1,26 @@
+{
+ "PICK-1": {
+  "process": "picking",
+  "eur_per_hour": 60
+ },
+ "PICK-2": {
+  "process": "picking",
+  "eur_per_hour": 38
+ },
+ "LABEL-1": {
+  "process": "labelling",
+  "eur_per_hour": 45
+ },
+ "LABEL-2": {
+  "process": "labelling",
+  "eur_per_hour": 32
+ },
+ "DOCK-1": {
+  "process": "loading",
+  "eur_per_hour": 30
+ },
+ "DOCK-2": {
+  "process": "loading",
+  "eur_per_hour": 24
+ }
+}

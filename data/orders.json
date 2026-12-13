@@ -1,0 +1,154 @@
+[
+ {
+  "id": "P1",
+  "customer": "Paris store",
+  "due_min_after_0800": 360,
+  "weight": 3,
+  "operations": [
+   {
+    "id": "O11",
+    "process": "picking",
+    "minutes": {
+     "PICK-1": 90,
+     "PICK-2": 120
+    }
+   },
+   {
+    "id": "O12",
+    "process": "labelling",
+    "minutes": {
+     "LABEL-1": 60,
+     "LABEL-2": 80
+    }
+   },
+   {
+    "id": "O13",
+    "process": "loading",
+    "minutes": {
+     "DOCK-1": 60,
+     "DOCK-2": 80
+    }
+   }
+  ]
+ },
+ {
+  "id": "P2",
+  "customer": "Lyon store",
+  "due_min_after_0800": 480,
+  "weight": 2,
+  "operations": [
+   {
+    "id": "O21",
+    "process": "picking",
+    "minutes": {
+     "PICK-1": 120,
+     "PICK-2": 150
+    }
+   },
+   {
+    "id": "O22",
+    "process": "labelling",
+    "minutes": {
+     "LABEL-1": 45,
+     "LABEL-2": 60
+    }
+   },
+   {
+    "id": "O23",
+    "process": "loading",
+    "minutes": {
+     "DOCK-1": 90,
+     "DOCK-2": 110
+    }
+   }
+  ]
+ },
+ {
+  "id": "P3",
+  "customer": "Lille store",
+  "due_min_after_0800": 600,
+  "weight": 1,
+  "operations": [
+   {
+    "id": "O31",
+    "process": "labelling",
+    "minutes": {
+     "LABEL-1": 60,
+     "LABEL-2": 90
+    }
+   },
+   {
+    "id": "O32",
+    "process": "picking",
+    "minutes": {
+     "PICK-1": 60,
+     "PICK-2": 90
+    }
+   },
+   {
+    "id": "O33",
+    "process": "loading",
+    "minutes": {
+     "DOCK-1": 45,
+     "DOCK-2": 60
+    }
+   }
+  ]
+ },
+ {
+  "id": "P4",
+  "customer": "Nantes store",
+  "due_min_after_0800": 420,
+  "weight": 2,
+  "operations": [
+   {
+    "id": "O41",
+    "process": "picking",
+    "minutes": {
+     "PICK-1": 60,
+     "PICK-2": 75
+    }
+   },
+   {
+    "id": "O42",
+    "process": "loading",
+    "minutes": {
+     "DOCK-1": 60,
+     "DOCK-2": 75
+    }
+   }
+  ]
+ },
+ {
+  "id": "P5",
+  "customer": "Online shop",
+  "due_min_after_0800": 540,
+  "weight": 3,
+  "operations": [
+   {
+    "id": "O51",
+    "process": "picking",
+    "minutes": {
+     "PICK-1": 75,
+     "PICK-2": 100
+    }
+   },
+   {
+    "id": "O52",
+    "process": "labelling",
+    "minutes": {
+     "LABEL-1": 75,
+     "LABEL-2": 100
+    }
+   },
+   {
+    "id": "O53",
+    "process": "loading",
+    "minutes": {
+     "DOCK-1": 45,
+     "DOCK-2": 60
+    }
+   }
+  ]
+ }
+]

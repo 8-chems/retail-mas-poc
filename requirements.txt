@@ -1,0 +1,8 @@
+networkx
+ortools
+fastapi
+uvicorn
+streamlit
+pandas
+plotly
+requests
