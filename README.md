@@ -27,7 +27,6 @@ retail-mas-poc/
 │   ├── orders.json        # 5 store orders (14 operations total)
 │   ├── stations.json      # 6 workstations (2 per process)
 │   └── employees.json     # 4 cross-skilled warehouse employees
-├── retail_convert.py      # Utility to relabel manufacturing HTML articles to retail terms
 ├── requirements.txt       # Python dependencies
 └── README.md
 ```
