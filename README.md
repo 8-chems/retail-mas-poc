@@ -27,6 +27,9 @@ retail-mas-poc/
 │   ├── orders.json        # 5 store orders (14 operations total)
 │   ├── stations.json      # 6 workstations (2 per process)
 │   └── employees.json     # 4 cross-skilled warehouse employees
+├── extensions/
+│   ├── odoo/retail_mas_scheduler/  # Odoo 18 addon (MRP, Stock, HR Skills, Maintenance)
+│   └── sap/                        # SAP S/4HANA OData connector & SAP BTP MTA
 ├── requirements.txt       # Python dependencies
 └── README.md
 ```
@@ -153,6 +156,9 @@ The dashboard opens at **http://localhost:8501** (set `API_URL` if the backend r
 
 ## API Reference
 
+### `GET /health`
+Returns `{"status": "ok", "methods": [...]}` for liveness probes (e.g., SAP BTP Cloud Foundry).
+
 ### `POST /schedule`
 
 **Request body:**
@@ -160,12 +166,18 @@ The dashboard opens at **http://localhost:8501** (set `API_URL` if the backend r
 {
   "method": "regret",
   "down_station": null,
-  "down_from": 180
+  "down_from": 180,
+  "stations": null,
+  "employees": null,
+  "orders": null,
+  "horizon": 2000
 }
 ```
 - `method`: `"cheapest"` | `"contract_net"` | `"regret"` | `"cpsat"`
-- `down_station`: `null` or one of `"PICK-1"`, `"PICK-2"`, `"LABEL-1"`, `"LABEL-2"`, `"DOCK-1"`, `"DOCK-2"`
+- `down_station`: `null` or station ID (e.g., `"PICK-1"`, `"LABEL-2"`, `"DOCK-1"`)
 - `down_from`: Outage start in minutes after 08:00 (default `180` = 11:00)
+- `stations`, `employees`, `orders`: Optional dynamic ERP payloads (defaults to `data/*.json` when omitted)
+- `horizon`: Planning horizon in minutes (default `2000`)
 
 **Response:**
 - `plan`: List of scheduled operations (`op`, `machine`, `employee`, `start`, `end`, `cost`)
@@ -173,3 +185,10 @@ The dashboard opens at **http://localhost:8501** (set `API_URL` if the backend r
 - `status`: `"heuristic"`, `"OPTIMAL"`, or `"FEASIBLE"`
 - `kpis`: `{ makespan, cost, late_orders, late_minutes, Z }`
 - `errors`: List of constraint violations (empty when valid)
+
+---
+
+## ERP Extensions
+
+- **Odoo 18** ([extensions/odoo/retail_mas_scheduler/README.md](extensions/odoo/retail_mas_scheduler/README.md)): Installable Odoo 18 addon (`mrp`, `stock`, `hr_skills`, `maintenance`) that extracts open Manufacturing/Work Orders, Work Centers, and HR Skills, invokes `POST /schedule`, and writes scheduled dates and work centers back to `mrp.workorder`.
+- **SAP S/4HANA & SAP BTP** ([extensions/sap/README.md](extensions/sap/README.md)): OData v2/v4 adapter (`sap_connector.py`) for `API_PRODUCTION_ORDER_2_SRV` and `API_WORK_CENTER_SRV`, plus `mta.yaml` and `xs-security.json` for SAP BTP Cloud Foundry deployment.

@@ -1,0 +1,19 @@
+{
+  "xsappname": "retail-mas-sap-extension",
+  "tenant-mode": "dedicated",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.SchedulerRun",
+      "description": "Execute MAS scheduling and write back to SAP S/4HANA"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "WarehousePlanner",
+      "description": "Run Retail MAS replenishment scheduler",
+      "scope-references": [
+        "$XSAPPNAME.SchedulerRun"
+      ]
+    }
+  ]
+}

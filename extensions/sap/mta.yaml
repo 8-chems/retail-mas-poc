@@ -1,0 +1,43 @@
+_schema-version: "3.2"
+ID: retail-mas-sap-extension
+version: 1.0.0
+description: SAP BTP side-by-side extension for Retail MAS Replenishment Scheduler
+
+modules:
+  - name: retail-mas-api
+    type: python
+    path: ../../
+    parameters:
+      buildpack: python_buildpack
+      memory: 512M
+      command: cd backend && uvicorn api:app --host 0.0.0.0 --port ${PORT}
+      health-check-type: http
+      health-check-http-endpoint: /health
+    requires:
+      - name: retail-mas-xsuaa
+      - name: retail-mas-destination
+      - name: retail-mas-connectivity
+    provides:
+      - name: mas-api-url
+        properties:
+          url: ${default-url}
+
+resources:
+  - name: retail-mas-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+
+  - name: retail-mas-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  - name: retail-mas-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite
